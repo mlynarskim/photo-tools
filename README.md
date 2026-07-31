@@ -11,16 +11,20 @@ A simple desktop app to organize and deduplicate your photo and video collection
 ### Organize
 - Scans a folder recursively for photos and videos
 - Reads the capture date from **EXIF metadata** (photos) or **video metadata** — falls back to file date if unavailable
+- Shows every detected file with its full source and destination path before moving anything
+- Enables **Move Files** only after a complete scan
+- **Stop** safely stops scanning or moving after the current file
+- **Reverse Changes** restores files moved during the current app session to their original folders
 - Moves files into a `YYYY/MM/` folder structure
-- Removes empty folders after sorting
-- **Preview mode** — shows what would be moved without touching any files
 - **Only existing folders** option — moves files only into folders that already exist at the destination
 
 ### Find Duplicates
 - Groups files by size as a fast pre-filter
 - Computes **MD5 hash** of file contents for exact comparison — the only reliable way to detect identical files
+- Shows a complete preview with full paths before moving duplicates
+- Enables **Move Files** only after a complete scan
+- Supports **Stop** and **Reverse Changes**
 - Keeps the oldest file as the original, moves the rest to a `Duplicates/` folder
-- **Preview mode** — shows what would be moved without touching any files
 
 ### Supported formats
 | Type | Formats |
@@ -84,8 +88,10 @@ pyinstaller --onefile --windowed --name "Photo-Tools" photo_tools_gui.py
 ## Safety
 
 - Files are **never deleted** — duplicates are moved to a folder, not removed
+- Scanning never moves files
+- Moving starts only after reviewing the scan results and clicking **Move Files**
+- **Reverse Changes** never overwrites a file that already exists at its original path
 - If two files would end up with the same name, the second one gets a `_1`, `_2` suffix
-- Always run with **Preview mode** first on a large collection
 
 ---
 
